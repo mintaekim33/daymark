@@ -484,45 +484,55 @@ function TasksPage({ dashboardTasks, setDashboardTasks }: TasksPageProps) {
           All Tasks ({dashboardTasks.length})
         </h2>
 
-        {filteredTasks.map((task) => (
-          <div
-            key={task.id}
-            className="flex items-center justify-between gap-4 border-b border-slate-100 py-4 last:border-0"
-          >
-            <div className="flex min-w-0 items-center gap-3">
+        {filteredTasks.length > 0 ? (
+          filteredTasks.map((task) => (
+            <div
+              key={task.id}
+              className="flex items-center justify-between gap-4 border-b border-slate-100 py-4 last:border-0"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => toggleTask(task.id)}
+                  aria-label={
+                    task.completed
+                      ? `Mark ${task.title} as incomplete`
+                      : `Mark ${task.title} as complete`
+                  }
+                  aria-pressed={task.completed}
+                  className={`mr-3 h-5 w-5 rounded border ${
+                    task.completed
+                      ? "border-green-500 bg-green-500 text-white"
+                      : "border-slate-300 bg-white"
+                  }`}
+                >
+                  {task.completed ? "✓" : ""}
+                </button>
+                <div className="min-w-0">
+                  <p className="font-medium text-slate-800">{task.title}</p>
+                  <p className="mt-1 text-sm text-slate-500">
+                    {task.project} · {task.priority}
+                  </p>{" "}
+                </div>{" "}
+              </div>
               <button
                 type="button"
-                onClick={() => toggleTask(task.id)}
-                aria-label={
-                  task.completed
-                    ? `Mark ${task.title} as incomplete`
-                    : `Mark ${task.title} as complete`
-                }
-                aria-pressed={task.completed}
-                className={`mr-3 h-5 w-5 rounded border ${
-                  task.completed
-                    ? "border-green-500 bg-green-500 text-white"
-                    : "border-slate-300 bg-white"
-                }`}
+                onClick={() => deleteTask(task.id)}
+                className="text-sm font-medium text-red-600 hover:text-red-800"
               >
-                {task.completed ? "✓" : ""}
+                Delete
               </button>
-              <div className="min-w-0">
-                <p className="font-medium text-slate-800">{task.title}</p>
-                <p className="mt-1 text-sm text-slate-500">
-                  {task.project} · {task.priority}
-                </p>{" "}
-              </div>{" "}
             </div>
-            <button
-              type="button"
-              onClick={() => deleteTask(task.id)}
-              className="text-sm font-medium text-red-600 hover:text-red-800"
-            >
-              Delete
-            </button>
-          </div>
-        ))}
+          ))
+        ) : (
+          <p className="py-8 text-center text-sm text-slate-500">
+            {taskFilter === "All"
+              ? "No tasks yet. Add your first task!"
+              : taskFilter === "Active"
+                ? "No active tasks. You're all caught up!"
+                : "No completed tasks yet."}
+          </p>
+        )}
       </div>
     </div>
   );
