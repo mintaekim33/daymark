@@ -9,25 +9,6 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
 import MainLayout from "./layouts/MainLayout";
 
-// Temporary dashboard data
-// const stats = [
-//   {
-//     label: "Tasks completed",
-//     value: "6 / 10",
-//     detail: "4 tasks remaining",
-//   },
-//   {
-//     label: "Active projects",
-//     value: "4",
-//     detail: "Across your workspace",
-//   },
-//   {
-//     label: "Upcoming deadlines",
-//     value: "2",
-//     detail: "Due this week",
-//   },
-// ];
-
 interface Task {
   id: number;
   title: string;
@@ -569,11 +550,13 @@ function TasksPage({ dashboardTasks, setDashboardTasks }: TasksPageProps) {
           ))
         ) : (
           <p className="py-8 text-center text-sm text-slate-500">
-            {taskFilter === "All"
+            {totalTasks === 0
               ? "No tasks yet. Add your first task!"
-              : taskFilter === "Active"
-                ? "No active tasks. You're all caught up!"
-                : "No completed tasks yet."}
+              : searchQuery.trim().length > 0
+                ? "No tasks found. Try a different search."
+                : taskFilter === "Active"
+                  ? "No active tasks. You're all caught up!"
+                  : "No completed tasks yet."}
           </p>
         )}
       </div>
