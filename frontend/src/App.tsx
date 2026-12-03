@@ -444,6 +444,8 @@ function TasksPage({ dashboardTasks, setDashboardTasks }: TasksPageProps) {
     );
   };
 
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+
   const filteredTasks = dashboardTasks.filter((task) => {
     // Check whether the task matches the status filter
     const matchesFilter =
@@ -453,8 +455,8 @@ function TasksPage({ dashboardTasks, setDashboardTasks }: TasksPageProps) {
 
     // Check whether the task title or project matches the search
     const matchesSearch =
-      task.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      task.project.toLowerCase().includes(searchQuery.toLowerCase());
+      task.title.toLowerCase().includes(normalizedSearch) ||
+      task.project.toLowerCase().includes(normalizedSearch);
 
     return matchesFilter && matchesSearch;
   });
@@ -469,7 +471,7 @@ function TasksPage({ dashboardTasks, setDashboardTasks }: TasksPageProps) {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900">My Tasks</h1>
-        <div className="mb-4">
+        <div className="mb-4 pt-4">
           <input
             type="text"
             value={searchQuery}
