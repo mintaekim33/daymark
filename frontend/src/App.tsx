@@ -422,6 +422,7 @@ interface PlaceholderPageProps {
 
 function TasksPage({ dashboardTasks, setDashboardTasks }: TasksPageProps) {
   const [taskFilter, setTaskFilter] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const toggleTask = (taskId: number) => {
     setDashboardTasks((currentTasks) =>
@@ -444,15 +445,18 @@ function TasksPage({ dashboardTasks, setDashboardTasks }: TasksPageProps) {
   };
 
   const filteredTasks = dashboardTasks.filter((task) => {
-    if (taskFilter === "Active") {
-      return !task.completed;
-    }
+    // Check whether the task matches the status filter
+    const matchesFilter =
+      taskFilter === "All" ||
+      (taskFilter === "Active" && !task.completed) ||
+      (taskFilter === "Completed" && task.completed);
 
-    if (taskFilter === "Completed") {
-      return task.completed;
-    }
+    // Check whether the task title or project matches the search
+    const matchesSearch =
+      task.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      task.project.toLowerCase().includes(searchQuery.toLowerCase());
 
-    return true;
+    return matchesFilter && matchesSearch;
   });
 
   const totalTasks = dashboardTasks.length;
@@ -465,6 +469,15 @@ function TasksPage({ dashboardTasks, setDashboardTasks }: TasksPageProps) {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900">My Tasks</h1>
+        <div className="mb-4">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Search tasks or projects..."
+            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm outline-none focus:border-slate-400"
+          />
+        </div>
         <div className="flex gap-2">
           {["All", "Active", "Completed"].map((filter) => (
             <button
